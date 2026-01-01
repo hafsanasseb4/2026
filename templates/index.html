@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Happy New Year 2026</title>
+
+    <!-- Stylish Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<canvas id="fireworks"></canvas>
+
+<div class="content">
+    <p class="quote">
+        ✨ “Every new beginning comes from some other beginning’s end.” ✨
+    </p>
+    <h1 class="title">🎉 Happy New Year 2026 🎉</h1>
+</div>
+
+<script>
+const canvas = document.getElementById("fireworks");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let particles = [];
+let fireworkCount = 1;   // 🔥 start me kam
+let maxFireworks = 6;   // dheere dheere yahan tak jayega
+
+class Particle {
+    constructor(x, y, color) {
+        this.x = x;
+        this.y = y;
+        this.size = Math.random() * 3 + 1;
+        this.color = color;
+        this.speedX = (Math.random() - 0.5) * 10;
+        this.speedY = (Math.random() - 0.5) * 10;
+        this.life = 140;
+    }
+
+    draw() {
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fillStyle = this.color;
+        ctx.fill();
+    }
+
+    update() {
+        this.x += this.speedX;
+        this.y += this.speedY;
+        this.life--;
+    }
+}
+
+function createFirework() {
+    const x = Math.random() * canvas.width;
+    const y = Math.random() * canvas.height * 0.6;
+
+    const colors = [
+        "#ff0000", "#ffff00", "#00ff00",
+        "#00ffff", "#ff00ff", "#ffffff",
+        "#ffa500", "#00bfff", "#ff69b4"
+    ];
+
+    for (let i = 0; i < 150; i++) {
+        particles.push(
+            new Particle(
+                x,
+                y,
+                colors[Math.floor(Math.random() * colors.length)]
+            )
+        );
+    }
+}
+
+function animate() {
+    ctx.fillStyle = "rgba(0,0,0,0.18)";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    for (let i = particles.length - 1; i >= 0; i--) {
+        particles[i].draw();
+        particles[i].update();
+        if (particles[i].life <= 0) {
+            particles.splice(i, 1);
+        }
+    }
+    requestAnimationFrame(animate);
+}
+
+// 🎆 Dheere Dheere Fireworks Increase
+setInterval(() => {
+    for (let i = 0; i < fireworkCount; i++) {
+        createFirework();
+    }
+}, 600);
+
+// 🔼 Har 3 second me fireworks barhao
+setInterval(() => {
+    if (fireworkCount < maxFireworks) {
+        fireworkCount++;
+    }
+}, 3000);
+
+animate();
+
+window.addEventListener("resize", () => {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+});
+</script>
+
+</body>
+</html>
