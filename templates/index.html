@@ -1,10 +1,11 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <title>Happy New Year 2026</title>
 
-    <!-- Stylish Fonts -->
+   
     <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
@@ -27,8 +28,8 @@ canvas.width = window.innerWidth;
 canvas.height = window.innerHeight;
 
 let particles = [];
-let fireworkCount = 1;   // 🔥 start me kam
-let maxFireworks = 6;   // dheere dheere yahan tak jayega
+let fireworkCount = 1;   
+let maxFireworks = 6;   
 
 class Particle {
     constructor(x, y, color) {
@@ -90,14 +91,13 @@ function animate() {
     requestAnimationFrame(animate);
 }
 
-// 🎆 Dheere Dheere Fireworks Increase
+
 setInterval(() => {
     for (let i = 0; i < fireworkCount; i++) {
         createFirework();
     }
 }, 600);
 
-// 🔼 Har 3 second me fireworks barhao
 setInterval(() => {
     if (fireworkCount < maxFireworks) {
         fireworkCount++;
